@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Road Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Section - Branding -->
+        <div class="auth-left">
+            <div class="brand">
+                <div class="brand-icon">🚗</div>
+                <h1>AI Road Detection</h1>
+                <p>Premium Road & Lane Detection System</p>
+            </div>
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Real-time Detection</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>AI Powered Analysis</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>High Accuracy</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Fast Processing</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section - Form -->
+        <div class="auth-right">
+            <div class="form-container">
+                <h2 id="form-title">Welcome Back</h2>
+                <p id="form-subtitle">Sign in to your account to continue</p>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active-form">
+                    <div class="form-group">
+                        <label for="login-username">Username or Email</label>
+                        <input type="text" id="login-username" name="username" required placeholder="Enter your username or email">
+                        <span class="input-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="login-password" name="password" required placeholder="Enter your password">
+                            <button type="button" class="toggle-password" onclick="toggleLoginPassword()">👁</button>
+                        </div>
+                        <span class="input-error"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Sign In</button>
+
+                    <div id="loginError" class="error-message hidden"></div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="reg-fullname">Full Name</label>
+                        <input type="text" id="reg-fullname" name="full_name" required placeholder="Enter your full name">
+                        <span class="input-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <input type="text" id="reg-username" name="username" required placeholder="Choose a username">
+                        <span class="input-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" name="email" required placeholder="Enter your email">
+                        <span class="input-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="reg-password" name="password" required placeholder="Create a password">
+                            <button type="button" class="toggle-password" onclick="toggleRegisterPassword()">👁</button>
+                        </div>
+                        <span class="input-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-confirm">Confirm Password</label>
+                        <div class="password-field">
+                            <input type="password" id="reg-confirm" name="confirm_password" required placeholder="Confirm your password">
+                            <button type="button" class="toggle-password" onclick="toggleConfirmPassword()">👁</button>
+                        </div>
+                        <span class="input-error"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Create Account</button>
+
+                    <div id="registerError" class="error-message hidden"></div>
+                </form>
+
+                <!-- Toggle Section -->
+                <div class="toggle-section">
+                    <p id="toggle-text">Don't have an account? <a href="#" class="toggle-link" onclick="toggleForms(event)">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner-large"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script>
+        // Toggle between login and register forms
+        function toggleForms(e) {
+            e.preventDefault();
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const formTitle = document.getElementById('form-title');
+            const formSubtitle = document.getElementById('form-subtitle');
+            const toggleText = document.getElementById('toggle-text');
+
+            if (loginForm.classList.contains('active-form')) {
+                // Switch to register
+                loginForm.classList.remove('active-form');
+                registerForm.classList.add('active-form');
+                formTitle.textContent = 'Create Account';
+                formSubtitle.textContent = 'Sign up to get started';
+                toggleText.innerHTML = 'Already have an account? <a href="#" class="toggle-link" onclick="toggleForms(event)">Sign in</a>';
+            } else {
+                // Switch to login
+                registerForm.classList.remove('active-form');
+                loginForm.classList.add('active-form');
+                formTitle.textContent = 'Welcome Back';
+                formSubtitle.textContent = 'Sign in to your account to continue';
+                toggleText.innerHTML = 'Don\'t have an account? <a href="#" class="toggle-link" onclick="toggleForms(event)">Sign up</a>';
+            }
+        }
+
+        // Toggle password visibility
+        function toggleLoginPassword() {
+            const input = document.getElementById('login-password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function toggleRegisterPassword() {
+            const input = document.getElementById('reg-password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function toggleConfirmPassword() {
+            const input = document.getElementById('reg-confirm');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // Show loading overlay
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+        }
+
+        // Hide loading overlay
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.add('hidden');
+        }
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            showLoading();
+
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    errorDiv.classList.add('hidden');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                } else {
+                    errorDiv.textContent = data.message || 'Login failed';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Register form submission
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            showLoading();
+
+            const fullName = document.getElementById('reg-fullname').value;
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm').value;
+            const errorDiv = document.getElementById('registerError');
+
+            // Basic validation
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match';
+                errorDiv.classList.remove('hidden');
+                hideLoading();
+                return;
+            }
+
+            if (password.length < 6) {
+                errorDiv.textContent = 'Password must be at least 6 characters';
+                errorDiv.classList.remove('hidden');
+                hideLoading();
+                return;
+            }
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        full_name: fullName,
+                        username: username,
+                        email: email,
+                        password: password,
+                        confirm_password: confirmPassword
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    errorDiv.classList.add('hidden');
+                    alert('Registration successful! Please log in.');
+                    // Switch to login form
+                    document.getElementById('registerForm').classList.remove('active-form');
+                    document.getElementById('loginForm').classList.add('active-form');
+                    document.getElementById('form-title').textContent = 'Welcome Back';
+                    document.getElementById('form-subtitle').textContent = 'Sign in to your account to continue';
+                    document.getElementById('toggle-text').innerHTML = 'Don\'t have an account? <a href="#" class="toggle-link" onclick="toggleForms(event)">Sign up</a>';
+                } else {
+                    errorDiv.textContent = data.message || 'Registration failed';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                hideLoading();
+            }
+        });
+    </script>
+</body>
+</html>

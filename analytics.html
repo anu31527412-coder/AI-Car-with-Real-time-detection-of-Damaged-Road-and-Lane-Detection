@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Road Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='analytics.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- User Info Bar -->
+        <nav class="user-bar">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <span id="user-initial">U</span>
+                </div>
+                <div>
+                    <p>Welcome, <strong id="user-name">User</strong></p>
+                    <p style="font-size: 0.85rem; opacity: 0.7;" id="user-email">user@example.com</p>
+                </div>
+            </div>
+            <div class="user-nav">
+                <a href="/" class="nav-link" title="Home">🏠 Home</a>
+                <a href="/about" class="nav-link" title="About System">ℹ️ About</a>
+                <a href="/reports" class="nav-link" title="View Reports">📊 Reports</a>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Analytics Dashboard</h1>
+                <p>Model Performance & Detection Statistics</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="analytics-main">
+            <!-- Stats Overview -->
+            <section class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <h3>Total Detections</h3>
+                        <p class="stat-value" id="total-detections">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>Model Accuracy</h3>
+                        <p class="stat-value" id="model-accuracy">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <h3>Precision</h3>
+                        <p class="stat-value" id="model-precision">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔍</div>
+                    <div class="stat-content">
+                        <h3>Recall</h3>
+                        <p class="stat-value" id="model-recall">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container full-width">
+                    <div class="chart-header">
+                        <h2>Detection Distribution</h2>
+                        <p class="chart-description">Total detections across different confidence levels</p>
+                    </div>
+                    <canvas id="detectionChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Confusion Matrix</h2>
+                        <p class="chart-description">Model prediction vs actual labels</p>
+                    </div>
+                    <canvas id="confusionChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Precision-Recall Curve</h2>
+                        <p class="chart-description">Trade-off between precision and recall</p>
+                    </div>
+                    <canvas id="prChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Confidence Distribution</h2>
+                        <p class="chart-description">Model confidence scores for detections</p>
+                    </div>
+                    <canvas id="confidenceChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>F1-Confidence Curve</h2>
+                        <p class="chart-description">F1 score vs confidence threshold</p>
+                    </div>
+                    <canvas id="f1Chart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Daily Detection Trend</h2>
+                        <p class="chart-description">Detection count over the last 30 days</p>
+                    </div>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Detailed Metrics -->
+            <section class="metrics-section">
+                <div class="metrics-container">
+                    <h2>Detailed Performance Metrics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <label>True Positives</label>
+                            <span class="metric-value" id="metric-tp">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>True Negatives</label>
+                            <span class="metric-value" id="metric-tn">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>False Positives</label>
+                            <span class="metric-value" id="metric-fp">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>False Negatives</label>
+                            <span class="metric-value" id="metric-fn">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>F1 Score</label>
+                            <span class="metric-value" id="metric-f1">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>mAP@0.5</label>
+                            <span class="metric-value" id="metric-map50">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>mAP@0.5:0.95</label>
+                            <span class="metric-value" id="metric-map95">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>Avg Confidence</label>
+                            <span class="metric-value" id="metric-avg-conf">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section class="export-section">
+                <div class="export-container">
+                    <h2>Export Analytics</h2>
+                    <div class="export-buttons">
+                        <button class="btn btn-primary" onclick="exportAsJSON()">📥 Export as JSON</button>
+                        <button class="btn btn-primary" onclick="exportAsCSV()">📥 Export as CSV</button>
+                        <button class="btn btn-primary" onclick="window.print()">🖨️ Print Report</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='analytics.js') }}"></script>
+</body>
+</html>

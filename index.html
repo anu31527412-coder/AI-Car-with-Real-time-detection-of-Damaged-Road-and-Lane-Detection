@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- User Info Bar -->
+        <nav class="user-bar">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <span id="user-initial">U</span>
+                </div>
+                <div>
+                    <p>Welcome, <strong id="user-name">User</strong></p>
+                    <p style="font-size: 0.85rem; opacity: 0.7;" id="user-email">user@example.com</p>
+                </div>
+            </div>
+            <div class="user-nav">
+                <a href="/analytics" class="nav-link" title="Analytics Dashboard">📈 Analytics</a>
+                <a href="/about" class="nav-link" title="About System">ℹ️ About</a>
+                <a href="/reports" class="nav-link" title="View Reports">📊 Reports</a>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🚗 AI Road Detection System</h1>
+                <p>Real-time Road Damage & Lane Detection</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="damage">Road Damage Detection</button>
+                <button class="tab-button" data-tab="lanes">Lane Detection</button>
+            </div>
+
+            <!-- Road Damage Detection Tab -->
+            <div class="tab-content active" id="damage-tab">
+                <div class="card">
+                    <h2>Road Damage Detection</h2>
+                    <p class="description">Upload a video to detect road damage using AI</p>
+                    
+                    <div class="upload-area" id="damage-upload">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Drag & drop your video here</h3>
+                        <p>or</p>
+                        <input type="file" id="damage-input" accept="video/*" hidden>
+                        <button class="btn btn-primary" onclick="document.getElementById('damage-input').click()">Select Video</button>
+                        <p class="file-info">Supported formats: MP4, AVI, MOV, WebM. Output: AVI (XVID)</p>
+                    </div>
+
+                    <div id="damage-progress" class="progress hidden">
+                        <div class="progress-bar"></div>
+                        <p class="progress-text">Processing video... <span id="damage-percent">0</span>%</p>
+                    </div>
+
+                    <div id="damage-result" class="result hidden">
+                        <p class="success-message">✓ Video processed successfully!</p>
+                        <div class="result-actions">
+                            <button class="btn btn-success" id="damage-download">Download Result</button>
+                            <button class="btn btn-secondary" onclick="resetDamageUpload()">Upload Another</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lane Detection Tab -->
+            <div class="tab-content" id="lanes-tab">
+                <div class="card">
+                    <h2>Lane Detection</h2>
+                    <p class="description">Upload a video to detect lanes in real-time</p>
+                    
+                    <div class="upload-area" id="lanes-upload">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Drag & drop your video here</h3>
+                        <p>or</p>
+                        <input type="file" id="lanes-input" accept="video/*" hidden>
+                        <button class="btn btn-primary" onclick="document.getElementById('lanes-input').click()">Select Video</button>
+                        <p class="file-info">Supported formats: MP4, AVI, MOV, WebM. Output: AVI (XVID)</p>
+                    </div>
+
+                    <div id="lanes-progress" class="progress hidden">
+                        <div class="progress-bar"></div>
+                        <p class="progress-text">Processing video... <span id="lanes-percent">0</span>%</p>
+                    </div>
+
+                    <div id="lanes-result" class="result hidden">
+                        <p class="success-message">✓ Video processed successfully!</p>
+                        <div class="result-actions">
+                            <button class="btn btn-success" id="lanes-download">Download Result</button>
+                            <button class="btn btn-secondary" onclick="resetLanesUpload()">Upload Another</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 AI Road Detection System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
